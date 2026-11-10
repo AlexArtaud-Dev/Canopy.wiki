@@ -1,0 +1,34 @@
+# Previews
+
+- **Open** a file (double-click, Enter, item menu) to view it in a dialog; ← / → go to the previous
+  or next previewable file in the folder, with Download and Close in the header.
+- The engine decides what can be previewed, by extension only (never by sniffing content):
+  `internal/preview` maps it to a viewer (`image`, `pdf`, `text`, `audio`, `video`, `html`) and a
+  Content-Type. Each listed entry carries this as `preview` (`none`: download only).
+- Viewing needs the `download` permission: seeing the content is getting it.
+- The browser reads `/api/engine/stream/v1/fs/preview?path=` (stream ticket, kept fresh while the
+  viewer is open). Files are served `inline` with Range support (video seeking), `nosniff`, and
+  formats outside the allowlist are refused with `files.no_preview`.
+- **Sandbox**: everything except PDF is served with `Content-Security-Policy: sandbox;
+default-src 'none' …` — no scripts, an opaque origin, nothing loaded from elsewhere. HTML is
+  also shown in an `<iframe sandbox="">`; SVG only through `<img>`. PDF is exempt because browsers
+  refuse to run their PDF viewer in a sandboxed document.
+- **Text and code**: the first 512 KB are read with a Range request (a notice says when the file
+  is longer); files with a NUL byte near the start are treated as binary. Highlighting uses shiki
+  with the JavaScript regex engine (no WebAssembly, so the page CSP is unchanged), loaded lazily
+  with one chunk per grammar, up to 100 000 characters.
+- **Videos the browser cannot play** (MKV with HEVC, AC-3, DTS…; AVI): `GET /v1/fs/media` probes
+  the file with `ffprobe` and answers a mode — `direct` (play as stored), `remux` (H.264 video
+  copied into MP4) or `transcode` (H.264, longest edge capped at 1920) — plus the duration. The
+  viewer plays `direct` files natively and falls back to `/v1/fs/stream?path=&start=` (fragmented
+  MP4 from ffmpeg) for the others, or when native playback fails. Such a stream cannot seek: the
+  player's own seek bar asks for a new stream from the chosen time. Audio is copied when AAC or
+  MP3, otherwise AAC stereo. At most 2 conversions run at once (`media.busy`, 503, otherwise).
+  The file is handed to ffmpeg already open (fd 3, `internal/fileinput`), arguments are a fixed
+  list, ffmpeg output is never logged. Needs the `engine-ffmpeg` image (or ffmpeg and ffprobe on
+  the engine's `PATH`); without it, unplayable videos offer a download.
+- Audit: `fs.preview` (once per opening; media range requests and seeks are not counted again).
+
+---
+
+_Generated from [`docs/features/previews.md`](https://github.com/AlexArtaud-Dev/Canopy/blob/main/docs/features/previews.md). Edit it there: changes made in the wiki are overwritten._
