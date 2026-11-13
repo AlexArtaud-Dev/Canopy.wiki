@@ -19,6 +19,7 @@
 - [Audit log viewer](Audit-log-viewer)
 - [Authentication](Authentication)
 - [Background jobs](Background-jobs)
+- [Casting to a screen](Casting-to-a-screen)
 - [Command catalog](Command-catalog)
 - [Deployment](Deployment)
 - [Devices](Devices)
