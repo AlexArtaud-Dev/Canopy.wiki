@@ -56,6 +56,7 @@
 - [Dev Git CI and releases](Dev-Git-CI-and-releases)
 - [Dev Modules and settings](Dev-Modules-and-settings)
 - [Dev Permissions](Dev-Permissions)
+- [Dev Responsive audit](Dev-Responsive-audit)
 - [Dev Security](Dev-Security)
 - [Dev Streaming through the web app](Dev-Streaming-through-the-web-app)
 - [Dev v1 hardening pass](Dev-v1-hardening-pass)
