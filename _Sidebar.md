@@ -21,6 +21,7 @@
 - [Background jobs](Background-jobs)
 - [Command catalog](Command-catalog)
 - [Deployment](Deployment)
+- [Devices](Devices)
 - [Downloads](Downloads)
 - [Email](Email)
 - [Favorite folders](Favorite-folders)
