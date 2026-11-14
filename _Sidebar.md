@@ -31,6 +31,7 @@
 - [Folder access](Folder-access)
 - [Groups and roles](Groups-and-roles)
 - [Install as an app](Install-as-an-app)
+- [Metrics](Metrics)
 - [Notifications](Notifications)
 - [Operations panel](Operations-panel)
 - [Plugins](Plugins)
