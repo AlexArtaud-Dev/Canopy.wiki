@@ -30,6 +30,7 @@
 - [File operations](File-operations)
 - [Folder access](Folder-access)
 - [Groups and roles](Groups-and-roles)
+- [Install as an app](Install-as-an-app)
 - [Operations panel](Operations-panel)
 - [Plugins](Plugins)
 - [Previews](Previews)
