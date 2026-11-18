@@ -21,6 +21,7 @@
 - [Background jobs](Background-jobs)
 - [Casting to a screen](Casting-to-a-screen)
 - [Command catalog](Command-catalog)
+- [Dashboards](Dashboards)
 - [Deployment](Deployment)
 - [Devices](Devices)
 - [Downloads](Downloads)
