@@ -35,6 +35,7 @@
 - [Metrics](Metrics)
 - [Notifications](Notifications)
 - [Operations panel](Operations-panel)
+- [Plugin views](Plugin-views)
 - [Plugins](Plugins)
 - [Previews](Previews)
 - [Properties](Properties)
