@@ -24,6 +24,7 @@
 - [Dashboards](Dashboards)
 - [Deployment](Deployment)
 - [Devices](Devices)
+- [Disk health](Disk-health)
 - [Downloads](Downloads)
 - [Email](Email)
 - [Favorite folders](Favorite-folders)
